@@ -84,14 +84,20 @@ docs/          Setup, walkthrough and manual test checklist
 
 ## Screenshots
 
+### Login
+![Login](docs/screenshots/login.png)
+
 ### Dashboard
 ![Dashboard](docs/screenshots/dashboard.png)
 
-### Inventory Management
-![Inventory](docs/screenshots/inventory.png)
+### Product Management
+![Products](docs/screenshots/products.png)
 
-### Sales & Checkout
-![Checkout](docs/screenshots/checkout.png)
+### Stock Management
+![Stock](docs/screenshots/stock.png)
+
+### Sales Management
+![Sales](docs/screenshots/sales.png)
 
 ### Invoice
 ![Invoice](docs/screenshots/invoice.png)
