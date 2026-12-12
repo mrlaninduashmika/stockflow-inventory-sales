@@ -1,0 +1,14 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+.idea/
+*.user
+*.suo
+*.mdf
+*.ldf
+*.bak
+.env
+.env.*
+appsettings.Local.json
+secrets.json
+TestResults/

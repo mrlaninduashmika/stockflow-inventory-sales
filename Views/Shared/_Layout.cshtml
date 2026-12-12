@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>@ViewData["Title"] | StockFlow</title><link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/></head>
+<body>
+@if (User.Identity?.IsAuthenticated == true) {
+<div class="app-shell"><aside class="sidebar"><a class="brand" asp-controller="Home" asp-action="Index"><span class="logo">S</span><span>StockFlow<small>INVENTORY SUITE</small></span></a><div class="nav-label">WORKSPACE</div>
+<nav aria-label="Main navigation">
+@{ var controller = ViewContext.RouteData.Values["controller"]?.ToString(); }
+<a class="@(controller == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index"><span>▦</span> Dashboard</a>
+<a class="@(controller == "Products" ? "active" : "")" asp-controller="Products" asp-action="Index"><span>▤</span> Inventory</a>
+<a class="@(controller == "Sales" ? "active" : "")" asp-controller="Sales" asp-action="Index"><span>▧</span> Sales & invoices</a>
+@if(User.IsInRole("Admin")) { <div class="nav-label">MANAGEMENT</div><a class="@(controller == "Reports" ? "active" : "")" asp-controller="Reports" asp-action="Index"><span>▥</span> Reports</a><a class="@(controller == "Users" ? "active" : "")" asp-controller="Users" asp-action="Index"><span>♙</span> Staff accounts</a> }
+</nav><div class="sidebar-footer">StockFlow · Portfolio edition</div></aside>
+<div class="workspace"><header class="topbar"><button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><span class="top-title">Business workspace</span><div class="account"><span class="role">@(User.IsInRole("Admin") ? "Administrator" : "Staff")</span><span class="email">@User.Identity.Name</span><form asp-controller="Account" asp-action="Logout" method="post"><button class="btn small secondary">Sign out</button></form></div></header><main class="main">
+<partial name="_Messages"/>@RenderBody()
+</main><footer>StockFlow &copy; @DateTime.UtcNow.Year · Sri Lanka · LKR</footer></div></div>
+} else { <main class="public-shell"><partial name="_Messages"/>@RenderBody()</main> }
+<script src="~/js/site.js" asp-append-version="true"></script>@await RenderSectionAsync("Scripts",required:false)</body></html>

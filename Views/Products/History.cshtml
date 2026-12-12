@@ -1,0 +1,3 @@
+@model List<StockMovement>
+@{ ViewData["Title"]="Stock history"; Product p=ViewBag.Product; }
+<div class="page-head"><div><a asp-action="Index">← Inventory</a><h1>Stock history</h1><p class="muted">@p.Name · @p.Sku · Current stock: @p.Quantity</p></div></div><section class="panel"><div class="table-wrap"><table><thead><tr><th>Date</th><th>Change</th><th>Balance</th><th>Reason</th><th>Recorded by</th></tr></thead><tbody>@foreach(var m in Model){<tr><td>@BusinessClock.Display(m.CreatedUtc)</td><td class="@(m.Change>0?"positive":"warn-text")">@m.Change.ToString("+0;-0;0")</td><td>@m.Balance</td><td>@m.Reason</td><td>@m.Actor</td></tr>}@if(Model.Count==0){<tr><td colspan="5" class="empty">No movements recorded.</td></tr>}</tbody></table></div></section>
