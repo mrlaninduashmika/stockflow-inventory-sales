@@ -84,7 +84,20 @@ docs/          Setup, walkthrough and manual test checklist
 
 ## Screenshots
 
-After running the app, capture your own screenshots of the dashboard, inventory, checkout, invoice and reports. Save them in `docs/screenshots/` and link them here. Do not use screenshots of sensitive real customer or staff data.
+### Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Inventory Management
+![Inventory](docs/screenshots/inventory.png)
+
+### Sales & Checkout
+![Checkout](docs/screenshots/checkout.png)
+
+### Invoice
+![Invoice](docs/screenshots/invoice.png)
+
+### Reports & Analytics
+![Reports](docs/screenshots/reports.png)
 
 ## Verification and limitations
 
